@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: posts
+    description: Book post operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,45 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /posts:
+    get:
+      operationId: listPosts
+      tags: [posts]
+      summary: List reader-submitted book posts
+      description: Returns all book posts that were added by readers through the app
+      responses:
+        "200":
+          description: List of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+    post:
+      operationId: createPost
+      tags: [posts]
+      summary: Create a new book post
+      description: Adds a new book post submitted by a reader
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewPost"
+      responses:
+        "201":
+          description: Created post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+        "400":
+          description: Invalid post data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +74,78 @@ components:
           type: string
       required:
         - status
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+    NewPost:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+        author:
+          type: string
+          minLength: 1
+        year:
+          type: integer
+        image:
+          type: string
+        dek:
+          type: string
+          minLength: 1
+        caricatureCaption:
+          type: string
+          minLength: 1
+        takeaways:
+          type: array
+          items:
+            type: string
+          minItems: 1
+      required:
+        - title
+        - author
+        - year
+        - dek
+        - caricatureCaption
+        - takeaways
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        year:
+          type: integer
+        image:
+          type: string
+          nullable: true
+        dek:
+          type: string
+        caricatureCaption:
+          type: string
+        takeaways:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - slug
+        - title
+        - author
+        - year
+        - dek
+        - caricatureCaption
+        - takeaways
+        - createdAt
 

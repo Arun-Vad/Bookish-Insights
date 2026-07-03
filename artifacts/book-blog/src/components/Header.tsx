@@ -15,6 +15,11 @@ export default function Header() {
               </Link>
             </li>
             <li>
+              <Link href="/submit" className="text-muted-foreground hover:text-primary transition-colors">
+                Add a Book
+              </Link>
+            </li>
+            <li>
               <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                 About
               </a>

@@ -1,3 +1,21 @@
+export interface ChartSeries {
+  key: string;
+  label: string;
+  color: string;
+}
+
+export interface GrowthDataPoint {
+  year: number;
+  [firmKey: string]: number;
+}
+
+export interface GrowthChartConfig {
+  title: string;
+  caption: string;
+  series: ChartSeries[];
+  data: GrowthDataPoint[];
+}
+
 export interface BookPost {
   slug: string;
   title: string;
@@ -7,6 +25,7 @@ export interface BookPost {
   dek: string;
   caricatureCaption: string;
   takeaways: string[];
+  chart?: GrowthChartConfig;
 }
 
 import darkPoolsImg from "@/assets/books/dark-pools.png";
@@ -46,15 +65,38 @@ export const books: BookPost[] = [
     year: 2010,
     image: theQuantsImg,
     dek: "How a small group of math PhDs built fortunes on models of the market — and how those models nearly destroyed it.",
-    caricatureCaption: "A quant genius watching his own equations fail him in real time.",
+    caricatureCaption: "Muller, Asness, Griffin, and Weinstein, deep into a poker night — equations on the chalkboard, chips on the table, and the same cool nerve at both games.",
     takeaways: [
       "A handful of physicists, mathematicians, and computer scientists — including Peter Muller, Ken Griffin, Cliff Asness, and Boaz Weinstein — believed markets could be reduced to statistical patterns and traded like physical systems.",
+      "Peter Muller was the book's central, eccentric genius: a former backgammon hustler and street musician turned Morgan Stanley quant, he built the secretive Process Driven Trading (PDT) group into one of the most profitable — and strangest — desks on Wall Street, at one point taking a leave of absence to try to become a professional musician before returning to run the group.",
+      "Cliff Asness, a University of Chicago PhD student of Eugene Fama, cut his teeth at Goldman Sachs building factor-based models before co-founding AQR Capital Management in 1998. Asness became one of the loudest public voices for \"quant\" investing, arguing that disciplined, systematic strategies like value and momentum could be captured at scale rather than left to a stock-picker's gut.",
+      "Ken Griffin started trading convertible bonds out of his Harvard dorm room with a satellite dish on the roof before founding Citadel in 1990 with roughly $1 million. Griffin's obsession with rigorous risk management and diversified quantitative strategies helped Citadel survive shocks that crushed less disciplined rivals, and grow into one of the largest multi-strategy hedge funds in the world.",
+      "Boaz Weinstein, a chess prodigy turned Deutsche Bank credit trader, built a reputation trading capital structure arbitrage and credit derivatives — exploiting pricing gaps between a company's bonds, loans, and credit default swaps — before his \"Saba\" proprietary trading unit was blown up by the 2008 crisis he had partly bet would happen.",
+      "The book also traces the intellectual lineage back to Ed Thorp, the blackjack-card-counter-turned-hedge-fund-pioneer whose 1960s options-pricing insights and market-neutral strategies at Princeton/Newport Partners quietly laid the mathematical groundwork that Muller, Asness, Griffin, and their generation would later industrialize.",
       "Their models worked spectacularly for years, generating enormous, steady returns that looked less like trading and more like printing money.",
       "The August 2007 \"quant quake\" showed the hidden danger: because so many funds used similar models and similar trades, a wave of forced deleveraging by one fund triggered a chain reaction across all of them within days.",
       "Diversification through mathematics is not the same as diversification through independence — funds that looked unrelated on paper were all making the same bets underneath.",
       "Leverage amplified genius into catastrophe. Small, reliable edges become existential risks when magnified 20 or 30 times over.",
       "The quants' deeper hubris was believing that markets, which are ultimately made of people and psychology, could be permanently tamed by equations — a belief the 2008 crisis punished brutally.",
     ],
+    chart: {
+      title: "From dorm room to Wall Street titan",
+      caption: "Approximate assets under management ($ billions), for illustration. Figures are rounded estimates from public reporting, not audited data.",
+      series: [
+        { key: "citadel", label: "Citadel", color: "#2eb87c" },
+        { key: "aqr", label: "AQR Capital", color: "#e08a3f" },
+        { key: "deShaw", label: "D.E. Shaw", color: "#5b8dd6" },
+      ],
+      data: [
+        { year: 1998, citadel: 4, aqr: 1, deShaw: 4 },
+        { year: 2003, citadel: 9, aqr: 6, deShaw: 15 },
+        { year: 2007, citadel: 16, aqr: 25, deShaw: 30 },
+        { year: 2010, citadel: 12, aqr: 33, deShaw: 25 },
+        { year: 2015, citadel: 25, aqr: 145, deShaw: 33 },
+        { year: 2020, citadel: 35, aqr: 143, deShaw: 55 },
+        { year: 2023, citadel: 62, aqr: 99, deShaw: 60 },
+      ],
+    },
   },
   {
     slug: "flash-boys",

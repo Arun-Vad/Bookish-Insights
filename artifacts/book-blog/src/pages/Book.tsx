@@ -1,5 +1,6 @@
 import { useParams, Link } from "wouter";
 import { getBookBySlug, books } from "@/data/books";
+import GrowthChart from "@/components/GrowthChart";
 import NotFound from "./not-found";
 
 export default function Book() {
@@ -60,9 +61,21 @@ export default function Book() {
           <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-primary first-letter:mr-2 first-letter:float-left first-letter:leading-[0.9]">
             {book.takeaways[0]}
           </p>
-          {book.takeaways.slice(1).map((takeaway, idx) => (
-            <p key={idx}>{takeaway}</p>
-          ))}
+          {book.chart ? (
+            <>
+              {book.takeaways.slice(1, Math.ceil(book.takeaways.length / 2)).map((takeaway, idx) => (
+                <p key={idx}>{takeaway}</p>
+              ))}
+              <GrowthChart chart={book.chart} />
+              {book.takeaways.slice(Math.ceil(book.takeaways.length / 2)).map((takeaway, idx) => (
+                <p key={idx}>{takeaway}</p>
+              ))}
+            </>
+          ) : (
+            book.takeaways.slice(1).map((takeaway, idx) => (
+              <p key={idx}>{takeaway}</p>
+            ))
+          )}
         </div>
       </div>
 

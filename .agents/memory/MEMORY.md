@@ -1,0 +1,1 @@
+- [Default dark mode via index.html](default-dark-mode.md) — force default theme by adding class="dark" to the root `<html>` tag, not a runtime toggle.

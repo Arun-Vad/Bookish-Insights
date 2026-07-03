@@ -36,3 +36,21 @@ id = "AOFLlBD1_AtgfnHDtJFV_"
 uri = "file://attached_assets/generated_images/editorial_satirical_caricature_illustrat_dfb4.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "ze22Zmd2Sp2bVbXTunnQ_"
+uri = "file://artifacts/book-blog/src/assets/books/antifragile.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "W6wMipg2xMAieExyLle-l"
+uri = "file://artifacts/book-blog/src/assets/books/black-swan.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "k1jl44A7xz_lx6u9DVU1A"
+uri = "file://artifacts/book-blog/src/assets/books/fooled-by-randomness.png"
+type = "image"
+title = "generated_image"

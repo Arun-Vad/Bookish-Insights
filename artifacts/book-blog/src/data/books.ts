@@ -33,6 +33,9 @@ import theQuantsImg from "@/assets/books/the-quants.png";
 import flashBoysImg from "@/assets/books/flash-boys.png";
 import numberGoUpImg from "@/assets/books/number-go-up.png";
 import brokenMarketsImg from "@/assets/books/broken-markets.png";
+import antifragileImg from "@/assets/books/antifragile.png";
+import blackSwanImg from "@/assets/books/black-swan.png";
+import fooledByRandomnessImg from "@/assets/books/fooled-by-randomness.png";
 
 export const books: BookPost[] = [
   {
@@ -147,6 +150,60 @@ export const books: BookPost[] = [
       "The 2010 \"Flash Crash,\" where the Dow plunged nearly 1,000 points in minutes before recovering, is presented as the clearest proof that automated market structure can spiral out of control faster than any human can react.",
       "Retail and long-term investors bear a hidden tax: the extra cost of trading against faster, better-informed algorithms, even if it never shows up as a visible fee on a brokerage statement.",
       "The authors argue markets should be re-engineered to reward genuine long-term investment and price discovery, not raw speed — a call for structural reform rather than just better technology.",
+    ],
+  },
+  {
+    slug: "fooled-by-randomness",
+    title: "Fooled by Randomness",
+    author: "Nassim Nicholas Taleb",
+    year: 2001,
+    image: fooledByRandomnessImg,
+    dek: "A former options trader's warning that we mistake luck for skill, and pay dearly for the confusion.",
+    caricatureCaption: "A trader toasting his genius atop a fortune balanced on a spinning roulette wheel — while Taleb watches, unimpressed.",
+    takeaways: [
+      "Most of what looks like skill in trading, business, and life is survivorship bias: we only hear from the winners, never from the much larger crowd who took the same risky bets and vanished.",
+      "Taleb introduces the idea of the \"alternative histories\" — the many ways a sequence of events could have unfolded. Judging a decision only by the one outcome that actually happened, rather than the full distribution of what could have happened, is a fundamental error.",
+      "A trader who is a \"lucky fool\" can look identical to a genuinely skilled one for years, precisely because rare, high-impact losses take a long time to show up — until the day they do, all at once.",
+      "Randomness is disguised as determinism: our brains are wired to find patterns and causal stories even in pure noise, which is why after-the-fact market commentary always sounds so confident and coherent.",
+      "Taleb distinguishes between the \"ludic fallacy\" (treating real-world uncertainty like the clean, known odds of a casino game) and the messier, fat-tailed uncertainty of real markets, where the rules and even the possible outcomes aren't fully known in advance.",
+      "Small, steady gains that mask rare catastrophic risk — the strategy of \"picking up nickels in front of a steamroller\" — can look like consistent brilliance for years before a single blowup erases everything.",
+      "The book argues for humility: the rational response to a world dominated by randomness isn't to pretend we can predict it, but to build in room for being wrong, and to survive long enough for skill (if it exists) to eventually show through.",
+    ],
+  },
+  {
+    slug: "black-swan",
+    title: "The Black Swan",
+    author: "Nassim Nicholas Taleb",
+    year: 2007,
+    image: blackSwanImg,
+    dek: "The impact of the highly improbable — and why our models, forecasts, and experts are structurally blind to the events that matter most.",
+    caricatureCaption: "A black swan descends on a collapsing exchange floor while panicked traders scatter — and one calm observer had seen it coming all along.",
+    takeaways: [
+      "A \"Black Swan\" is an event that is rare, carries extreme impact, and is only made to look predictable in hindsight — the September 11 attacks, the rise of the internet, and the 2008 financial crisis are all examples Taleb returns to.",
+      "Before Europeans encountered Australia, every swan ever observed was white, making \"all swans are white\" seem like an ironclad empirical law — until a single black swan sighting destroyed it instantly. The lesson: no amount of confirming evidence can prove a rule, but a single counterexample can break it.",
+      "Standard risk models (including the bell-curve, Gaussian assumptions underlying much of modern finance) systematically underestimate the odds of extreme events, because real-world distributions in finance and social life are \"fat-tailed\" — extreme outcomes are far more common than a normal distribution would predict.",
+      "Taleb separates the world into \"Mediocristan\" (domains like height or weight, where no single observation can radically shift the average) and \"Extremistan\" (domains like wealth, book sales, or market returns, where a single event can dwarf everything that came before it). Treating Extremistan problems with Mediocristan tools is a recipe for catastrophic surprise.",
+      "Experts — forecasters, economists, risk managers — are often systematically overconfident, in part because their incentives reward being right most of the time (small, steady credibility) rather than being prepared for the rare event that would matter most.",
+      "The \"narrative fallacy\" describes our compulsion to weave cause-and-effect stories around random events after they happen, which makes unpredictable history feel falsely inevitable and lulls us into thinking the next Black Swan will be foreseeable too.",
+      "Because Black Swans can't be predicted, Taleb argues the right response is structural: build systems and portfolios that are robust to being wrong, limit exposure to catastrophic downside, and stay open to unlimited upside from positive surprises — a philosophy he later formalized as \"antifragility.\"",
+    ],
+  },
+  {
+    slug: "antifragile",
+    title: "Antifragile",
+    author: "Nassim Nicholas Taleb",
+    year: 2012,
+    image: antifragileImg,
+    dek: "Things That Gain from Disorder — a framework for building systems, portfolios, and lives that don't just survive shocks, but improve because of them.",
+    caricatureCaption: "Taleb, unbothered, balanced calmly above a storm of shattering glass boxes that only makes his footing stronger.",
+    takeaways: [
+      "Taleb coins \"antifragility\" to describe a property beyond mere resilience: the fragile breaks under stress, the robust merely withstands it, but the antifragile actually gets stronger from volatility, randomness, and disorder — like a muscle that grows from being stressed, or an idea that gets stronger from being attacked.",
+      "Many of modern life's systems are quietly made fragile by our attempts to suppress small, natural fluctuations. Suppressing small forest fires lets fuel accumulate for a catastrophic one; propping up failing companies or banks prevents the small failures that would otherwise clear out systemic risk.",
+      "The \"barbell strategy\" is Taleb's core practical prescription: combine extreme safety in most of a portfolio (or life) with a small allocation to high-risk, high-upside bets, rather than settling for the false safety of the \"moderate risk\" middle, which is fragile to Black Swans on both sides.",
+      "Skin in the game is essential to antifragile systems: decision-makers who don't bear the downside of their own choices (bank executives, forecasters, bureaucrats) have every incentive to hide fragility and load risk onto others, a dynamic Taleb calls a hidden transfer of fragility.",
+      "Taleb applies the concept to physical and mental well-being too: the body is antifragile to certain stressors (fasting, exercise, exposure to minor pathogens) and fragile to their total absence — comfort and over-protection can be more damaging than moderate, intermittent hardship.",
+      "\"Via negativa\" — improving a system by removing harmful things rather than adding beneficial ones — is often more powerful and reliable than positive intervention, because we understand what is fragile far more reliably than we understand what will help.",
+      "Options embody antifragility in a literal sense: having the right but not the obligation to act means unlimited or asymmetric upside from favorable surprises with capped downside from unfavorable ones — the same asymmetry Taleb argues should be engineered into careers, businesses, and financial exposure.",
     ],
   },
 ];

@@ -1,6 +1,6 @@
-# [Project name]
+# Book Notes
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A personal reading-journal blog: each post covers one finance/markets book the user has read, with a summary of key takeaways and a custom caricature illustration of a specific character or scene from the book.
 
 ## Run & Operate
 
@@ -22,15 +22,19 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/book-blog` — the blog frontend (React + Vite, no backend)
+- `artifacts/book-blog/src/data/books.ts` — source of truth for all post content (title, author, dek, takeaways, caricature image import)
+- `artifacts/book-blog/src/assets/books/` — generated caricature illustrations, one per book
+- `artifacts/book-blog/src/pages/Home.tsx` — post list (homepage)
+- `artifacts/book-blog/src/pages/Book.tsx` — single post detail page
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The blog is intentionally static/content-only — no database, no API. New posts are added by appending to `books.ts` and generating/placing a caricature image, not through an admin UI.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A personal reading-journal blog. The homepage lists book posts as cards; each post page shows a full caricature illustration of a specific character/scene from the book, along with a summary of key takeaways. Currently seeded with 5 finance/markets books: Dark Pools, The Quants, Flash Boys, Number Go Up, and Broken Markets.
 
 ## User preferences
 
@@ -38,7 +42,7 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- To add a new book post: add an entry to `books.ts` (with a generated caricature image import) — no other code changes needed, the homepage and routing pick it up automatically.
 
 ## Pointers
 

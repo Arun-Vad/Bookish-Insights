@@ -21,7 +21,7 @@ export interface BookPost {
   title: string;
   author: string;
   year: number;
-  image?: string | null;
+  image: string;
   dek: string;
   caricatureCaption: string;
   takeaways: string[];

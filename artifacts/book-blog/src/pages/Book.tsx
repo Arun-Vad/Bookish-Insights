@@ -1,32 +1,20 @@
 import { useParams, Link } from "wouter";
-import { useBookPosts } from "@/hooks/use-book-posts";
-import BookCover from "@/components/BookCover";
+import { getBookBySlug, books } from "@/data/books";
 import GrowthChart from "@/components/GrowthChart";
 import NotFound from "./not-found";
 
 export default function Book() {
   const params = useParams();
   const slug = params.slug || "";
-  const { posts, isLoading } = useBookPosts();
-
-  if (isLoading) {
-    return (
-      <div className="container mx-auto px-4 py-24 max-w-3xl">
-        <div className="h-10 w-2/3 mx-auto rounded bg-muted animate-pulse mb-6" />
-        <div className="h-64 w-full rounded-xl bg-muted animate-pulse" />
-      </div>
-    );
-  }
-
-  const currentIndex = posts.findIndex((b) => b.slug === slug);
-  const book = currentIndex >= 0 ? posts[currentIndex] : undefined;
+  const book = getBookBySlug(slug);
 
   if (!book) {
     return <NotFound />;
   }
 
-  const prevBook = currentIndex > 0 ? posts[currentIndex - 1] : null;
-  const nextBook = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
+  const currentIndex = books.findIndex(b => b.slug === slug);
+  const prevBook = currentIndex > 0 ? books[currentIndex - 1] : null;
+  const nextBook = currentIndex < books.length - 1 ? books[currentIndex + 1] : null;
 
   return (
     <article className="min-h-screen pb-24">
@@ -55,10 +43,8 @@ export default function Book() {
       <div className="container mx-auto px-4 max-w-2xl mb-12">
         <figure className="rounded-lg overflow-hidden border border-border bg-card">
           <div className="aspect-[4/3] w-full bg-muted">
-            <BookCover
-              title={book.title}
-              author={book.author}
-              image={book.image}
+            <img
+              src={book.image}
               alt={book.caricatureCaption}
               className="w-full h-full object-cover object-top"
             />

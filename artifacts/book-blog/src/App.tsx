@@ -5,7 +5,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Book from "@/pages/Book";
-import NewPost from "@/pages/NewPost";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -18,7 +17,6 @@ function Router() {
       <main className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
-          <Route path="/submit" component={NewPost} />
           <Route path="/books/:slug" component={Book} />
           <Route component={NotFound} />
         </Switch>

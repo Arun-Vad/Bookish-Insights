@@ -1,2 +1,3 @@
 - [Default dark mode via index.html](default-dark-mode.md) — force default theme by adding class="dark" to the root `<html>` tag, not a runtime toggle.
 - [Book Notes optional growth charts](book-blog-growth-charts.md) — book posts can carry an optional `chart` field (recharts) for figures like AUM growth; only add when data is genuinely illustrative.
+- [Book Notes static-only architecture](book-blog-static-only.md) — public post-submission (DB+API) was tried and fully reverted per user request; posts are code-only, no reader-facing add feature.

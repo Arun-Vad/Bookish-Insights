@@ -13,31 +13,3 @@ export interface ErrorResponse {
   message: string;
 }
 
-export interface NewPost {
-  /** @minLength 1 */
-  title: string;
-  /** @minLength 1 */
-  author: string;
-  year: number;
-  image?: string;
-  /** @minLength 1 */
-  dek: string;
-  /** @minLength 1 */
-  caricatureCaption: string;
-  /** @minItems 1 */
-  takeaways: string[];
-}
-
-export interface Post {
-  id: number;
-  slug: string;
-  title: string;
-  author: string;
-  year: number;
-  image?: string | null;
-  dek: string;
-  caricatureCaption: string;
-  takeaways: string[];
-  createdAt: string;
-}
-
